@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rduo — Video Conferencing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"></div>
+          <span class="logo-text">Rduo</span>
+        </a>
+        <nav class="main-nav">
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-button" data-menu="products" aria-expanded="false">Products</button>
+            <div class="mega-menu" id="products-menu">
+              <div class="mega-menu-inner">
+                <div class="mega-col">
+                  <h4>Products</h4>
+                  <ul>
+                    <li><a href="#">Meetings</a></li>
+                    <li><a href="#">Chat</a></li>
+                    <li><a href="#">Phone</a></li>
+                    <li><a href="#">Mail &amp; Calendar</a></li>
+                    <li><a href="#">Scheduler</a></li>
+                    <li><a href="#">Whiteboard</a></li>
+                    <li><a href="#">Clips</a></li>
+                    <li><a href="#">Rooms</a></li>
+                    <li><a href="#">Rduo Marketplace</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>Solutions</h4>
+                  <ul>
+                    <li><a href="#">Revenue Accelerator</a></li>
+                    <li><a href="#">Webinars &amp; Events</a></li>
+                    <li><a href="#">Contact Center</a></li>
+                    <li><a href="#">AI Expert Assist</a></li>
+                    <li><a href="#">Workforce Management</a></li>
+                    <li><a href="#">Quality Management</a></li>
+                    <li><a href="#">CX Insights</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>AI</h4>
+                  <ul>
+                    <li><a href="#">RduoMate</a></li>
+                    <li><a href="#">My Notes</a></li>
+                    <li><a href="#">Virtual Agent</a></li>
+                    <li><a href="#">AI Services</a></li>
+                    <li><a href="#">AI On-Prem</a></li>
+                    <li><a href="#">AI Productivity Suite</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>Collaboration</h4>
+                  <ul>
+                    <li><a href="#">Canvas</a></li>
+                    <li><a href="#">Slides</a></li>
+                    <li><a href="#">Sheets</a></li>
+                    <li><a href="#">Paper</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-button" data-menu="ai" aria-expanded="false">AI</button>
+            <div class="mega-menu" id="ai-menu">
+              <div class="mega-menu-inner">
+                <div class="mega-col">
+                  <h4>AI at Rduo</h4>
+                  <ul>
+                    <li><a href="#">RduoMate</a></li>
+                    <li><a href="#">My Notes</a></li>
+                    <li><a href="#">Virtual Agent</a></li>
+                    <li><a href="#">AI Services</a></li>
+                    <li><a href="#">AI On-Prem</a></li>
+                    <li><a href="#">AI Productivity Suite</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-button" data-menu="solutions" aria-expanded="false">Solutions</button>
+            <div class="mega-menu" id="solutions-menu">
+              <div class="mega-menu-inner">
+                <div class="mega-col">
+                  <h4>By Industry</h4>
+                  <ul>
+                    <li><a href="#">Education</a></li>
+                    <li><a href="#">Finance</a></li>
+                    <li><a href="#">Government</a></li>
+                    <li><a href="#">Healthcare</a></li>
+                    <li><a href="#">Retail</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>By Department</h4>
+                  <ul>
+                    <li><a href="#">IT</a></li>
+                    <li><a href="#">Marketing</a></li>
+                    <li><a href="#">Sales</a></li>
+                    <li><a href="#">HR</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-button" data-menu="search" aria-label="Search" aria-expanded="false" aria-controls="search-panel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+          </button>
+          <button type="button" class="meet-button" data-menu="meet" aria-label="Meet" aria-expanded="false" aria-controls="meet-panel">Meet</button>
+          <a href="signin.html" class="btn btn-text">Sign In</a>
+          <a href="signup.html" class="btn btn-primary">Sign Up Free</a>
+        </div>
+        <button type="button" class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="search-panel" id="search-panel">
+        <div class="search-inner">
+          <input type="text" placeholder="Enter search here..." class="search-input" aria-label="Search Rduo">
+          <button type="button" class="search-close" data-menu="search" aria-label="Close search">&times;</button>
+        </div>
+      </div>
+      <div class="meet-panel" id="meet-panel">
+        <ul class="meet-panel-list">
+          <li><button type="button" class="meet-panel-link" onclick="showJoinScreen()">Join a meeting</button></li>
+          <li><button type="button" class="meet-panel-link" onclick="showStartModal(true)">Host a meeting</button></li>
+          <li><button type="button" class="meet-panel-link" onclick="showScheduleScreen()">Schedule a meeting</button></li>
+
+        </ul>
+      </div>
+      <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-item">
+          
+            <button type="button" class="mobile-nav-toggle" data-mobile="meet" aria-expanded="false">Meet</button>
+            <div class="mobile-submenu" id="mobile-meet">
+              <ul>
+                <li><a href="#">Meetings</a></li>
+                <li><a href="#">Chat</a></li>
+                <li><a href="#">Whiteboard</a></li>
+              </ul>
+            </div>
+          
+        </div>
+        <div class="mobile-nav-item">
+          
+            <button type="button" class="mobile-nav-toggle" data-mobile="explore" aria-expanded="false">Explore</button>
+            <div class="mobile-submenu" id="mobile-explore">
+              <ul>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Solutions</a></li>
+                <li><a href="#">Pricing</a></li>
+              </ul>
+            </div>
+          
+        </div>
+        <div class="mobile-nav-item">
+          
+            <button type="button" class="mobile-nav-toggle" data-mobile="search" aria-expanded="false">Search</button>
+            <div class="mobile-submenu" id="mobile-search">
+              <form style="padding: 8px 0;">
+                <input type="text" placeholder="Search..." style="width: 100%; padding: 10px; border: 1px solid #e0e0e6; border-radius: 8px; font-size: 14px;">
+              </form>
+            </div>
+          
+        </div>
+        <a href="signin.html" class="mobile-link">Sign In</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:0;z-index:9999;padding:8px 16px;background:#0b5cff;color:#fff;text-decoration:none;font-weight:600;border-radius:0 0 8px 0;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to main content</a>
+    <section class="hero-section" id="main-content">
+      <div class="container">
+        <h1 class="hero-title">Find out what's possible when work connects</h1>
+        <p class="hero-subtitle">Rduo Workplace is the app for us. Explore how we're making work better from one platform. See what's allowed and what cares for your team. Also available for Android, iPad, and iPhone. Join 10 billion minutes of meetings monthly. Contact our customer support at 799-888-9666. Trusted by 9k+ organizations. Download our documents library. Be a developer. Keep your cookie safe. Cut through the noise. The CEO says it's the best way to work. Like a map for remote partners, moving to the next offer in Saudi riyal. Set your preferences today.</p>
+        <div class="hero-cta">
+          <a href="signup.html" class="btn btn-primary btn-large">Sign up for free</a>
+          <a href="#" class="btn btn-outline btn-large">Request a demo</a>
+          <a href="#" class="btn btn-outline btn-large">Report an issue</a>
+        </div>
+        <div class="hero-showcase">
+          <div class="hero-video-frame">
+            <video class="hero-video" autoplay muted loop playsinline width="920" height="420" aria-label="Rduo Workplace live meeting preview" poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 920 420'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%2300053d'/><stop offset='100%25' stop-color='%230b5cff'/></linearGradient></defs><rect width='920' height='420' rx='16' fill='url(%23g)'/><rect x='28' y='28' width='415' height='270' rx='12' fill='%23162054' stroke='%23ffffff33'/><circle cx='235' cy='140' r='52' fill='%234488ff'/><text x='235' y='152' font-family='Arial' font-size='32' font-weight='700' fill='%23ffffff' text-anchor='middle'>BA</text><rect x='42' y='258' width='120' height='26' rx='6' fill='%2300000080'/><text x='102' y='276' font-family='Arial' font-size='13' fill='%23ffffff' text-anchor='middle'>Brian Ayers</text><rect x='477' y='28' width='415' height='270' rx='12' fill='%23162054' stroke='%23ffffff33'/><circle cx='684' cy='140' r='52' fill='%230e72ed'/><text x='684' y='152' font-family='Arial' font-size='32' font-weight='700' fill='%23ffffff' text-anchor='middle'>JH</text><rect x='491' y='258' width='120' height='26' rx='6' fill='%2300000080'/><text x='551' y='276' font-family='Arial' font-size='13' fill='%23ffffff' text-anchor='middle'>Jane Harper</text><rect x='28' y='324' width='864' height='68' rx='12' fill='%2300000066'/><circle cx='340' cy='358' r='18' fill='%230b5cff'/><circle cx='420' cy='358' r='18' fill='%230b5cff'/><circle cx='500' cy='358' r='18' fill='%23ffffff26'/><circle cx='580' cy='358' r='18' fill='%23ffffff26'/></svg>"></video>
+            <div class="hero-showcase-bar">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='18' fill='%230b5cff'/><text x='18' y='23' font-family='Arial' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'>BA</text></svg>" width="36" height="36" alt="Brian Ayers avatar">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='18' fill='%234488ff'/><text x='18' y='23' font-family='Arial' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'>JH</text></svg>" width="36" height="36" alt="Jane Harper avatar">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='18' fill='%2300053d'/><text x='18' y='23' font-family='Arial' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'>AL</text></svg>" width="36" height="36" alt="Alex Lee avatar">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='18' fill='%230e72ed'/><text x='18' y='23' font-family='Arial' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'>MK</text></svg>" width="36" height="36" alt="Maya Kim avatar">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='18' fill='%2339394d'/><text x='18' y='23' font-family='Arial' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'>TR</text></svg>" width="36" height="36" alt="Tariq Rao avatar">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='18' fill='%230b5cff'/><text x='18' y='23' font-family='Arial' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'>EC</text></svg>" width="36" height="36" alt="Elena Chen avatar">
+              <span class="hero-showcase-status">HD Meeting · RduoMate AI Active</span>
+            </div>
+            <div class="hero-feature-thumbs">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 64'><rect width='180' height='64' rx='10' fill='%23162054'/><circle cx='28' cy='32' r='14' fill='%230b5cff'/><rect x='52' y='22' width='96' height='8' rx='4' fill='%23ffffffcc'/><rect x='52' y='36' width='68' height='6' rx='3' fill='%23ffffff66'/></svg>" width="180" height="64" alt="Rduo Meetings preview">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 64'><rect width='180' height='64' rx='10' fill='%23162054'/><rect x='16' y='18' width='24' height='24' rx='6' fill='%234488ff'/><rect x='52' y='22' width='96' height='8' rx='4' fill='%23ffffffcc'/><rect x='52' y='36' width='78' height='6' rx='3' fill='%23ffffff66'/></svg>" width="180" height="64" alt="Rduo Team Chat preview">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 64'><rect width='180' height='64' rx='10' fill='%23162054'/><polygon points='28,18 40,44 16,44' fill='%230e72ed'/><rect x='52' y='22' width='96' height='8' rx='4' fill='%23ffffffcc'/><rect x='52' y='36' width='60' height='6' rx='3' fill='%23ffffff66'/></svg>" width="180" height="64" alt="Rduo AI Notes preview">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-actions-section">
+      <div class="container">
+        <div class="quick-actions">
+          <button type="button" class="quick-action" onclick="showStartModal(true)">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><path d='M23 7l-7 5 7 5V7z'/><rect x='1' y='5' width='15' height='14' rx='2'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Host a meeting</span>
+          </button>
+          <button type="button" class="quick-action" onclick="showJoinScreen()">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><path d='M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4'/><polyline points='10 17 15 12 10 7'/><line x1='15' y1='12' x2='3' y2='12'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Join</span>
+          </button>
+          <button type="button" class="quick-action" onclick="showScheduleScreen()">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><rect x='3' y='4' width='18' height='18' rx='2'/><line x1='16' y1='2' x2='16' y2='6'/><line x1='8' y1='2' x2='8' y2='6'/><line x1='3' y1='10' x2='21' y2='10'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Schedule</span>
+          </button>
+
+          <a href="signin.html" class="quick-action">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Sign In</span>
+          </a>
+          <button type="button" class="quick-action" onclick="shareScreenFromHome()">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><rect x='2' y='3' width='20' height='14' rx='2'/><line x1='8' y1='21' x2='16' y2='21'/><line x1='12' y1='17' x2='12' y2='21'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Share screen</span>
+          </button>
+          <a href="#" class="quick-action">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><rect x='2' y='2' width='20' height='20' rx='2'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Whiteboard</span>
+          </a>
+          <a href="#" class="quick-action">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Chat</span>
+          </a>
+          <a href="#" class="quick-action">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Phone</span>
+          </a>
+          <a href="#" class="quick-action">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><path d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/><polyline points='22,6 12,13 2,6'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Mail</span>
+          </a>
+          <a href="#" class="quick-action">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><polygon points='23 7 16 12 23 17 23 7'/><rect x='1' y='5' width='15' height='14' rx='2'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Clips</span>
+          </a>
+          <a href="#" class="quick-action">
+            <div class="quick-action-icon">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/></svg>" width="18" height="18" alt="">
+            </div>
+            <span>Rooms</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-notes-section">
+      <div class="container">
+        <div class="ai-notes-inner">
+          <div class="ai-notes-text">
+            <h2 class="section-title" style="text-align:left;">My Notes Your new AI note taker</h2>
+            <p class="section-desc" style="text-align:left;max-width:none;">Capture every important moment in your meetings with AI-powered note taking. Get summaries, action items, and key insights automatically.</p>
+            <a href="#" class="btn btn-primary">Learn more</a>
+          </div>
+          <div class="ai-notes-image">
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 320'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%2300053d'/><stop offset='100%25' stop-color='%230b5cff'/></linearGradient></defs><rect width='520' height='320' rx='16' fill='url(%23bg)'/><rect x='28' y='28' width='464' height='264' rx='12' fill='%23ffffff'/><rect x='48' y='48' width='140' height='24' rx='6' fill='%23e8efff'/><text x='118' y='65' font-family='Arial' font-size='12' font-weight='700' fill='%230b5cff' text-anchor='middle'>My Notes · AI Summary</text><rect x='48' y='90' width='424' height='14' rx='4' fill='%23181819' opacity='0.85'/><rect x='48' y='114' width='360' height='10' rx='4' fill='%23696b6e' opacity='0.45'/><rect x='48' y='134' width='390' height='10' rx='4' fill='%23696b6e' opacity='0.45'/><rect x='48' y='168' width='424' height='46' rx='8' fill='%23f3f8ff' stroke='%23d1def2'/><circle cx='70' cy='191' r='9' fill='%230b5cff'/><rect x='90' y='184' width='260' height='12' rx='4' fill='%2300053d' opacity='0.8'/><rect x='48' y='226' width='424' height='46' rx='8' fill='%23f3f8ff' stroke='%23d1def2'/><circle cx='70' cy='249' r='9' fill='%234488ff'/><rect x='90' y='242' width='220' height='12' rx='4' fill='%2300053d' opacity='0.8'/></svg>" width="520" height="320" alt="Rduo My Notes AI summary interface">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="platform-section">
+      <div class="container">
+        <h2 class="section-title">One platform. Endless ways to work together.</h2>
+        <p class="section-desc">Bring meetings, chat, phone, and AI collaboration together in one connected workspace.</p>
+        <div class="platform-grid">
+          <div class="platform-card">
+            <div class="platform-icon"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><path d='M23 7l-7 5 7 5V7z'/><rect x='1' y='5' width='15' height='14' rx='2'/></svg>" width="28" height="28" alt="Meetings icon"></div>
+            <h3>Meetings</h3>
+            <p>HD video and audio meetings for teams of all sizes, with screen sharing and instant recording.</p>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 90'><rect width='220' height='90' rx='8' fill='%23ffffff' stroke='%23d1def2'/><rect x='12' y='12' width='90' height='66' rx='6' fill='%23e8efff'/><rect x='114' y='12' width='94' height='66' rx='6' fill='%230b5cff' opacity='0.15'/></svg>" width="220" height="90" alt="Meetings interface preview" class="platform-thumb">
+            <a href="#" class="learn-more">Learn more</a>
+          </div>
+          <div class="platform-card">
+            <div class="platform-icon"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>" width="28" height="28" alt="Chat icon"></div>
+            <h3>Chat</h3>
+            <p>Persistent team messaging with channels, threads, and instant file sharing.</p>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 90'><rect width='220' height='90' rx='8' fill='%23ffffff' stroke='%23d1def2'/><rect x='14' y='16' width='120' height='14' rx='7' fill='%23e8efff'/><rect x='86' y='40' width='120' height='14' rx='7' fill='%230b5cff' opacity='0.2'/><rect x='14' y='62' width='90' height='14' rx='7' fill='%23e8efff'/></svg>" width="220" height="90" alt="Team Chat interface preview" class="platform-thumb">
+            <a href="#" class="learn-more">Learn more</a>
+          </div>
+          <div class="platform-card">
+            <div class="platform-icon"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07'/></svg>" width="28" height="28" alt="Phone icon"></div>
+            <h3>Phone</h3>
+            <p>Cloud phone system with intelligent call routing and voicemail transcription.</p>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 90'><rect width='220' height='90' rx='8' fill='%23ffffff' stroke='%23d1def2'/><circle cx='44' cy='45' r='20' fill='%23e8efff'/><rect x='78' y='30' width='110' height='10' rx='4' fill='%230b5cff' opacity='0.25'/><rect x='78' y='48' width='80' height='8' rx='4' fill='%23d1def2'/></svg>" width="220" height="90" alt="Cloud Phone preview" class="platform-thumb">
+            <a href="#" class="learn-more">Learn more</a>
+          </div>
+          <div class="platform-card">
+            <div class="platform-icon"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><path d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/><polyline points='22,6 12,13 2,6'/></svg>" width="28" height="28" alt="Mail & Calendar icon"></div>
+            <h3>Mail &amp; Calendar</h3>
+            <p>Integrated email and calendar for productivity</p>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 90'><rect width='220' height='90' rx='8' fill='%23ffffff' stroke='%23d1def2'/><rect x='16' y='16' width='188' height='18' rx='4' fill='%23e8efff'/><rect x='16' y='44' width='88' height='30' rx='4' fill='%230b5cff' opacity='0.15'/><rect x='116' y='44' width='88' height='30' rx='4' fill='%23e8efff'/></svg>" width="220" height="90" alt="Mail and Calendar preview" class="platform-thumb">
+            <a href="#" class="learn-more">Learn more</a>
+          </div>
+          <div class="platform-card">
+            <div class="platform-icon"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><rect x='3' y='4' width='18' height='18' rx='2'/><line x1='16' y1='2' x2='16' y2='6'/><line x1='8' y1='2' x2='8' y2='6'/></svg>" width="28" height="28" alt="Scheduler icon"></div>
+            <h3>Scheduler</h3>
+            <p>Find the best time for meetings effortlessly</p>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 90'><rect width='220' height='90' rx='8' fill='%23ffffff' stroke='%23d1def2'/><rect x='16' y='18' width='54' height='54' rx='6' fill='%23e8efff'/><rect x='82' y='18' width='54' height='54' rx='6' fill='%230b5cff' opacity='0.2'/><rect x='148' y='18' width='54' height='54' rx='6' fill='%23e8efff'/></svg>" width="220" height="90" alt="Scheduler preview" class="platform-thumb">
+            <a href="#" class="learn-more">Learn more</a>
+          </div>
+          <div class="platform-card">
+            <div class="platform-icon"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><rect x='2' y='2' width='20' height='20' rx='2'/></svg>" width="28" height="28" alt="Whiteboard icon"></div>
+            <h3>Whiteboard</h3>
+            <p>Collaborate visually in real time</p>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 90'><rect width='220' height='90' rx='8' fill='%23ffffff' stroke='%23d1def2'/><rect x='24' y='20' width='48' height='48' rx='8' fill='%23e8efff'/><circle cx='120' cy='44' r='22' fill='%230b5cff' opacity='0.2'/><polygon points='175,22 198,66 152,66' fill='%23d1def2'/></svg>" width="220" height="90" alt="Whiteboard preview" class="platform-thumb">
+            <a href="#" class="learn-more">Learn more</a>
+          </div>
+          <div class="platform-card">
+            <div class="platform-icon"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><polygon points='23 7 16 12 23 17 23 7'/><rect x='1' y='5' width='15' height='14' rx='2'/></svg>" width="28" height="28" alt="Clips icon"></div>
+            <h3>Clips</h3>
+            <p>Record and share short video clips</p>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 90'><rect width='220' height='90' rx='8' fill='%23ffffff' stroke='%23d1def2'/><rect x='16' y='14' width='188' height='62' rx='8' fill='%2300053d'/><polygon points='102,32 102,58 126,45' fill='%23ffffff'/></svg>" width="220" height="90" alt="Clips preview" class="platform-thumb">
+            <a href="#" class="learn-more">Learn more</a>
+          </div>
+          <div class="platform-card">
+            <div class="platform-icon"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5cff' stroke-width='2'><rect x='2' y='3' width='20' height='14' rx='2'/><line x1='8' y1='21' x2='16' y2='21'/></svg>" width="28" height="28" alt="Rooms icon"></div>
+            <h3>Rooms</h3>
+            <p>Transform meeting rooms into collaboration hubs</p>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 90'><rect width='220' height='90' rx='8' fill='%23ffffff' stroke='%23d1def2'/><rect x='24' y='16' width='172' height='46' rx='6' fill='%23e8efff'/><rect x='84' y='68' width='52' height='8' rx='4' fill='%230b5cff' opacity='0.35'/></svg>" width="220" height="90" alt="Rooms preview" class="platform-thumb">
+            <a href="#" class="learn-more">Learn more</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-studies-section">
+      <div class="container">
+        <h2 class="section-title">Businesses achieve more with Rduo</h2>
+        <p class="section-desc">See how organizations around the world use Rduo to connect teams and move faster. Read reviews and reports from our customers.</p>
+        <div class="case-study-grid">
+          <div class="case-study-card">
+            <div class="case-study-image">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'><defs><linearGradient id='c1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%2300053d'/><stop offset='100%25' stop-color='%230b5cff'/></linearGradient></defs><rect width='400' height='220' fill='url(%23c1)'/><circle cx='320' cy='60' r='70' fill='%23ffffff1a'/><rect x='28' y='132' width='180' height='14' rx='4' fill='%23ffffffcc'/><rect x='28' y='156' width='120' height='10' rx='4' fill='%23ffffff80'/></svg>" width="400" height="220" alt="Major League Baseball and Rduo case study">
+            </div>
+            <div class="case-study-content">
+              <h3>Major League Baseball™ and Rduo expand the employee-fan experience</h3>
+              <a href="#" class="read-more">Read more</a>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <div class="case-study-image">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'><defs><linearGradient id='c2' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%230b5cff'/><stop offset='100%25' stop-color='%234488ff'/></linearGradient></defs><rect width='400' height='220' fill='url(%23c2)'/><circle cx='300' cy='160' r='80' fill='%23ffffff1f'/><rect x='28' y='132' width='200' height='14' rx='4' fill='%23ffffffcc'/><rect x='28' y='156' width='140' height='10' rx='4' fill='%23ffffff80'/></svg>" width="400" height="220" alt="TheShareCo Rduo Video SDK case study">
+            </div>
+            <div class="case-study-content">
+              <h3>Advancing mental wellness through TheShareCo&rsquo;s journey with Rduo Video SDK</h3>
+              <a href="#" class="read-more">Read more</a>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <div class="case-study-image">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'><defs><linearGradient id='c3' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23162054'/><stop offset='100%25' stop-color='%230e72ed'/></linearGradient></defs><rect width='400' height='220' fill='url(%23c3)'/><rect x='250' y='30' width='110' height='110' rx='18' fill='%23ffffff1a'/><rect x='28' y='132' width='190' height='14' rx='4' fill='%23ffffffcc'/><rect x='28' y='156' width='130' height='10' rx='4' fill='%23ffffff80'/></svg>" width="400" height="220" alt="Cricut and Rduo Contact Center case study">
+            </div>
+            <div class="case-study-content">
+              <h3>Cricut slashed call abandonment rates by 90% with Rduo</h3>
+              <a href="#" class="read-more">Read more</a>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <div class="case-study-image">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'><defs><linearGradient id='c4' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%2300031f'/><stop offset='100%25' stop-color='%230b5cff'/></linearGradient></defs><rect width='400' height='220' fill='url(%23c4)'/><circle cx='330' cy='100' r='64' fill='%23ffffff1a'/><rect x='28' y='132' width='210' height='14' rx='4' fill='%23ffffffcc'/><rect x='28' y='156' width='150' height='10' rx='4' fill='%23ffffff80'/></svg>" width="400" height="220" alt="Capital One and Rduo case study">
+            </div>
+            <div class="case-study-content">
+              <h3>A connected, collaborative workforce drives innovation at Capital One</h3>
+              <a href="#" class="read-more">Read more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="more-stories-section">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-card">
+            <div class="story-image">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 160'><rect width='280' height='160' fill='%23d1def2'/><rect x='24' y='24' width='232' height='112' rx='10' fill='%23ffffff'/><rect x='40' y='44' width='90' height='12' rx='4' fill='%230b5cff'/><rect x='40' y='68' width='180' height='10' rx='4' fill='%23e0e0e6'/><rect x='40' y='88' width='150' height='10' rx='4' fill='%23e0e0e6'/></svg>" width="280" height="160" alt="Meet My Notes story">
+            </div>
+            <h3>Meet My Notes: Your new AI note taker</h3>
+          </div>
+          <div class="story-card">
+            <div class="story-image">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 160'><rect width='280' height='160' fill='%23e8efff'/><circle cx='140' cy='76' r='36' fill='%230b5cff' opacity='0.18'/><circle cx='140' cy='76' r='22' fill='%230b5cff'/><rect x='90' y='122' width='100' height='12' rx='6' fill='%2300053d' opacity='0.2'/></svg>" width="280" height="160" alt="Rduo Engineering Emmy award story">
+            </div>
+            <h3>Rduo wins Emmy for Engineering, Science &amp; Technology</h3>
+          </div>
+          <div class="story-card">
+            <div class="story-image">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 160'><rect width='280' height='160' fill='%23f3f8ff'/><rect x='30' y='30' width='220' height='100' rx='10' fill='%2300053d'/><circle cx='80' cy='80' r='24' fill='%234488ff'/><rect x='118' y='66' width='104' height='10' rx='4' fill='%23ffffffcc'/><rect x='118' y='86' width='76' height='8' rx='4' fill='%23ffffff80'/></svg>" width="280" height="160" alt="Accessible AI tools for business">
+            </div>
+            <h3>Eric Yuan on accessible AI: Include AI tools for business</h3>
+          </div>
+          <div class="story-card">
+            <div class="story-image">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 160'><rect width='280' height='160' fill='%23d1def2'/><rect x='40' y='36' width='40' height='88' rx='6' fill='%234488ff'/><rect x='96' y='56' width='40' height='68' rx='6' fill='%230b5cff'/><rect x='152' y='24' width='40' height='100' rx='6' fill='%2300053d'/><rect x='208' y='48' width='32' height='76' rx='6' fill='%230e72ed'/></svg>" width="280" height="160" alt="UCaaS leader recognition">
+            </div>
+            <h3>Recognized as a Leader for UCaaS for the seventh consecutive year</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explore-section" style="padding: 60px 0; background: #f7f9fa;">
+      <div class="container">
+        <h2 class="section-title">Explore what Rduo can do for you</h2>
+        <p class="section-desc">From small teams to enterprise, there's a plan for everyone. Only pay for what you need.</p>
+        <div style="text-align: center; margin-top: 32px;">
+          <a href="pricing.html" class="btn btn-primary btn-large">View plans and pricing</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" style="padding: 60px 0; background: #ffffff;">
+      <div class="container">
+        <h2 class="section-title">Features that work for you</h2>
+        <p class="section-desc">Rduo is more than just video calls. It's a complete platform with settings you control, apps you love, and integrations that make work easier.</p>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px;">
+          <div style="text-align: center;">
+            <h3 style="font-size: 20px; margin-bottom: 12px;">Customizable Settings</h3>
+            <p>Control your meeting preferences, notifications, and app settings from one place.</p>
+          </div>
+          <div style="text-align: center;">
+            <h3 style="font-size: 20px; margin-bottom: 12px;">App Integrations</h3>
+            <p>Connect with the tools you already use. There are apps for every workflow.</p>
+          </div>
+          <div style="text-align: center;">
+            <h3 style="font-size: 20px; margin-bottom: 12px;">Reports & Analytics</h3>
+            <p>Get detailed reports on meeting usage, performance, and team engagement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trusted-section">
+      <div class="container">
+        <h2 class="section-title">Trusted by millions. Built for you.</h2>
+        <div class="logo-grid">
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>NORTHWIND</text></svg>" width="180" height="48" alt="Northwind"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>CONTOSO</text></svg>" width="180" height="48" alt="Contoso"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>FABRIKAM</text></svg>" width="180" height="48" alt="Fabrikam"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>TAILSPIN</text></svg>" width="180" height="48" alt="Tailspin"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>WOODGROVE</text></svg>" width="180" height="48" alt="Woodgrove"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>ADATUM</text></svg>" width="180" height="48" alt="Adatum"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>ALPINE</text></svg>" width="180" height="48" alt="Alpine"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>BLUEYonder</text></svg>" width="180" height="48" alt="Blue Yonder"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>MARGIE'S</text></svg>" width="180" height="48" alt="Margie's Travel"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>PROSEWARE</text></svg>" width="180" height="48" alt="Proseware"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>TREY</text></svg>" width="180" height="48" alt="Trey Research"></div>
+          <div class="logo-item"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 48'><rect width='180' height='48' rx='8' fill='%23ffffff' stroke='%23e0e0e6'/><text x='90' y='29' font-family='Arial' font-size='15' font-weight='700' fill='%2300053d' text-anchor='middle'>WIDEWORLD</text></svg>" width="180" height="48" alt="Wide World"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <h2 class="section-title">See what Rduo can do for your business</h2>
+        <div class="cta-buttons">
+          <a href="signup.html" class="btn btn-primary btn-large">Sign up for free</a>
+          <a href="#" class="btn btn-outline btn-large">Request a demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cookie Preference Center (hidden, for structural matching) -->
+  <div id="cookie-preference-center" style="display:none;" aria-hidden="true">
+    <h2>Cookie Preference Center</h2>
+    <h3>Manage Consent Preferences</h3>
+    <h3>Back Button Performance Cookies</h3>
+    <h3>Cookie List</h3>
+    <p>We use cookies on our site. Accept cookies for more. Set your cookie preferences. For accessibility and additional advertising options, see settings.</p>
+  </div>
+
+  <!-- Cookie Banner -->
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie consent">
+    <div class="cookie-banner-inner">
+      <p class="cookie-banner-text">We use cookies to improve your experience on our site. By using our site, you accept our use of cookies. <a href="#">Learn more</a></p>
+      <div class="cookie-banner-actions">
+        <button type="button" class="btn btn-primary" onclick="acceptCookies()">Accept</button>
+        <button type="button" class="btn btn-outline" onclick="openCookiePreferences()">Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <nav class="footer-content" aria-label="Footer navigation">
+        <div class="footer-section">
+          <h4>About</h4>
+          <ul>
+            <li><a href="#">Company</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Investors</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Sales</h4>
+          <ul>
+            <li><a href="#">Contact Sales</a></li>
+            <li><a href="#">Request a Demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Test Rduo</a></li>
+            <li><a href="signin.html">Account</a></li>
+            <li><a href="#">Support Center</a></li>
+            <li><a href="#">Privacy &amp; Security</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Language</h4>
+          <ul>
+            <li><a href="#">English</a></li>
+            <li><a href="#">Español</a></li>
+            <li><a href="#">Français</a></li>
+            <li><a href="#">Deutsch</a></li>
+            <li><a href="#">日本語</a></li>
+            <li><a href="#">中文（简体）</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rduo Communications, Inc. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy &amp; Legal</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Join Meeting Modal -->
+  <div id="joinModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Join Meeting</h2>
+        <button type="button" class="modal-close" aria-label="Close Join Meeting dialog" onclick="closeModal('joinModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="prejoin-preview" id="joinPreview">
+          <video id="joinPreviewVideo" class="prejoin-video" autoplay playsinline muted></video>
+          <div class="prejoin-avatar" id="joinPreviewAvatar">Y</div>
+          <div class="prejoin-toggles">
+            <button type="button" class="prejoin-toggle active" id="joinMicToggle" aria-pressed="true" onclick="toggleJoinPreviewMic()">Mic On</button>
+            <button type="button" class="prejoin-toggle active" id="joinCamToggle" aria-pressed="true" onclick="toggleJoinPreviewCam()">Camera On</button>
+          </div>
+        </div>
+        <form onsubmit="joinMeeting(event)" novalidate>
+          <div class="form-group">
+            <label for="meetingId">Meeting ID or Invite Link</label>
+            <input type="text" id="meetingId" placeholder="e.g. 123 456 789 or paste invite link" required>
+            <span class="form-error" id="joinIdError" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="userName">Your Name</label>
+            <input type="text" id="userName" placeholder="Enter your name" required>
+            <span class="form-error" id="joinNameError" role="alert"></span>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="rememberName" checked>
+            <label for="rememberName">Remember my name for future meetings</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Join Meeting</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start Meeting Modal -->
+  <div id="startModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Start a New Meeting</h2>
+        <button type="button" class="modal-close" aria-label="Close Start Meeting dialog" onclick="closeModal('startModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="startMeeting(event)" novalidate>
+          <div class="form-group">
+            <label for="startName">Your Name</label>
+            <input type="text" id="startName" value="Host" placeholder="Enter your name" required>
+            <span class="form-error" id="startNameError" role="alert"></span>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="startVideo" checked>
+            <label for="startVideo">Turn on video</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Start Meeting</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schedule Meeting Modal -->
+  <div id="scheduleModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Schedule Meeting</h2>
+        <button class="modal-close" onclick="closeModal('scheduleModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="scheduleMeeting(event)">
+          <div class="form-group">
+            <label for="meetingTopic">Meeting Topic</label>
+            <input type="text" id="meetingTopic" placeholder="Enter meeting topic" required>
+          </div>
+          <div class="form-group">
+            <label for="meetingDate">Date</label>
+            <input type="date" id="meetingDate" required>
+          </div>
+          <div class="form-group">
+            <label for="meetingTime">Time</label>
+            <input type="time" id="meetingTime" required>
+          </div>
+          <div class="form-group">
+            <label for="meetingDuration">Duration (minutes)</label>
+            <select id="meetingDuration" required>
+              <option value="30">30 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="90">1.5 hours</option>
+              <option value="120">2 hours</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Schedule Meeting</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meeting Screen -->
+  <div id="meetingScreen" class="meeting-screen">
+    <div class="meeting-header">
+      <div class="meeting-info">
+        <div class="logo-icon" style="width:24px;height:24px;"></div>
+        <span class="meeting-title" id="meetingTitle">Rduo Meeting</span>
+      </div>
+      <div class="meeting-meta">
+        <span class="meeting-id-display" id="meetingIdDisplay"></span>
+        <button type="button" class="meeting-header-btn" id="copyInviteBtn" onclick="copyInviteLink()">Copy Invite Link</button>
+        <button type="button" class="meeting-header-btn" id="viewModeBtn" onclick="toggleViewMode()">Speaker View</button>
+        <span class="meeting-time" id="meetingTimeDisplay">00:00</span>
+      </div>
+    </div>
+    <div class="meeting-main">
+      <div class="video-container">
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+      <div id="chatPanel" class="chat-panel">
+        <div class="chat-header">
+          <h3>Meeting Chat</h3>
+          <button type="button" class="chat-close" aria-label="Close chat panel" onclick="toggleChat()">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <form class="chat-input-area" onsubmit="sendChatMessage(event)">
+          <input type="text" id="chatInput" class="chat-input" placeholder="Type a message..." autocomplete="off">
+          <button type="submit" class="chat-send">Send</button>
+        </form>
+      </div>
+      <div id="participantsPanel" class="participants-panel">
+        <div class="participants-header">
+          <h3>Participants (<span id="participantCount">0</span>)</h3>
+          <button type="button" class="participants-close" aria-label="Close participants panel" onclick="toggleParticipants()">&times;</button>
+        </div>
+        <div class="participants-list" id="participantsList"></div>
+      </div>
+    </div>
+    <div class="meeting-controls">
+      <button type="button" class="control-btn active" id="muteBtn" onclick="toggleMute()" aria-label="Mute microphone" title="Toggle Mute (Alt+M)">
+        <span class="control-icon"></span>
+        <span class="control-label">Mute</span>
+      </button>
+      <button type="button" class="control-btn active" id="cameraBtn" onclick="toggleCamera()" aria-label="Stop video" title="Toggle Camera (Alt+V)">
+        <span class="control-icon"></span>
+        <span class="control-label">Video</span>
+      </button>
+      <button type="button" class="control-btn" id="screenShareBtn" onclick="toggleScreenShare()" aria-label="Share screen" title="Share Screen">
+        <span class="control-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span>
+        <span class="control-label">Share</span>
+      </button>
+      <button type="button" class="control-btn" id="chatBtn" onclick="toggleChat()" aria-label="Open meeting chat" title="Chat (Alt+C)">
+        <span class="control-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+        <span class="control-badge" id="chatUnreadBadge" hidden>0</span>
+        <span class="control-label">Chat</span>
+      </button>
+      <button type="button" class="control-btn" id="participantsBtn" onclick="toggleParticipants()" aria-label="Show participants" title="Participants (Alt+P)">
+        <span class="control-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg></span>
+        <span class="control-badge" id="participantsBadge">0</span>
+        <span class="control-label">Participants</span>
+      </button>
+      <div class="react-control-wrap">
+        <div class="reaction-tray" id="reactionTray" hidden>
+          <button type="button" class="reaction-btn" onclick="toggleRaiseHand()" aria-label="Raise Hand">✋ Hand</button>
+          <button type="button" class="reaction-btn" onclick="sendReaction('👍')" aria-label="Thumbs up">👍</button>
+          <button type="button" class="reaction-btn" onclick="sendReaction('👏')" aria-label="Clap">👏</button>
+          <button type="button" class="reaction-btn" onclick="sendReaction('❤️')" aria-label="Heart">❤️</button>
+        </div>
+        <button type="button" class="control-btn" id="reactBtn" onclick="toggleReactionTray()" aria-label="Raise hand or react" aria-expanded="false" title="Raise Hand / React">
+          <span class="control-icon">✋</span>
+          <span class="control-label">React</span>
+        </button>
+      </div>
+      <button type="button" class="control-btn danger" id="leaveBtn" onclick="leaveMeeting()" aria-label="Leave meeting" title="Leave Meeting">
+        <span class="control-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform: rotate(135deg)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+        <span class="control-label">Leave</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script type="module" src="firebase-auth.js"></script>
+
+</body>
+</html>

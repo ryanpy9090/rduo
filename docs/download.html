@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Center | Rduo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .text-11 { font-size: 11.382px; }
+    .spacing-13 { margin: 13px; }
+    .spacing-neg1 { letter-spacing: -1px; }
+    .spacing-32 { margin: 32px; }
+    .bg-0e72ed { background-color: #0e72ed; }
+    .bg-39394d { background-color: #39394d; }
+    .bg-0d6bde { background-color: #0d6bde; }
+    .text-747487 { color: #747487; }
+    .text-696969 { color: #696969; }
+
+    /* Download page specific styles */
+    .download-page .header { background: #00031f; border-bottom-color: rgba(255, 255, 255, 0.12); }
+    .download-page .logo-text,
+    .download-page .nav-button,
+    .download-page .nav-link,
+    .download-page .header-actions .btn-text,
+    .download-page .search-button { color: #ffffff; }
+    .download-page .nav-button:hover,
+    .download-page .nav-link:hover,
+    .download-page .search-button:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .download-page .mobile-menu-toggle span { background: #ffffff; }
+    .download-page .meet-button { background: rgba(255, 255, 255, 0.12); color: #ffffff; border-color: rgba(255, 255, 255, 0.25); }
+
+    .download-hero { background: linear-gradient(160deg, #d1def2 0%, #f1f4f6 70%); padding: 64px 0 40px; text-align: center; }
+    .download-hero .container { max-width: 1440px; padding: 0 20px; }
+    .download-title { font-family: var(--font-serif); font-size: 48px; font-weight: 500; color: #00031f; letter-spacing: -1px; margin-bottom: 12px; }
+    .download-subtitle { font-size: 16px; color: #232333; margin-top: 12px; max-width: 650px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+    .download-subnav {
+      display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+      margin-top: 30px; background: #ffffff; padding: 6px; border-radius: 12px;
+      border: 1px solid #e0e0e6;
+    }
+    .subnav-link {
+      padding: 8px 16px; border-radius: 8px; text-decoration: none;
+      font-size: 14px; font-weight: 600; color: #232333;
+      transition: all 0.2s;
+    }
+    .subnav-link.active, .subnav-link:hover { background: #0e72ed; color: #ffffff; }
+
+    .download-section { padding: 64px 0 96px; background: #ffffff; }
+    .download-section .container { max-width: 1440px; padding: 0 20px; }
+    .download-section h2.section-heading {
+      font-family: var(--font-serif); font-size: 32px; font-weight: 500;
+      color: #232333; letter-spacing: -1px; margin-bottom: 30px; text-align: center;
+    }
+    .download-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1400px; margin: 0 auto; }
+    .download-card {
+      border: 1px solid #e0e0e6; border-radius: 20px 20px 0 0; padding: 36px 28px;
+      text-align: center; background: #f1f4f6; display: flex; flex-direction: column;
+      align-items: center; gap: 14px; transition: box-shadow 0.2s;
+    }
+    .download-card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+    .download-card h2 { font-size: 24px; font-weight: 700; color: #00031f; }
+    .download-card p { font-size: 14px; color: #666484; line-height: 1.5; }
+    .download-card .btn-primary { background: #0e72ed; }
+    .download-card .btn-outline { color: #0d6bde; border-color: #0d6bde; background: #ffffff; }
+
+    .download-icon {
+      width: 88px; height: 88px; background: #e8efff; color: #0b5cff;
+      border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    }
+    .download-icon svg { width: 48px; height: 48px; }
+
+    .download-version { font-size: 12px; color: #666484; margin-top: 4px; }
+
+    .download-highlights {
+      list-style: none; text-align: left; width: 100%; margin-top: 16px;
+    }
+    .download-highlights li {
+      padding: 8px 0 8px 24px; position: relative; font-size: 14px; color: #232333;
+      border-bottom: 1px solid #e0e0e6;
+    }
+    .download-highlights li:last-child { border-bottom: none; }
+    .download-highlights li::before {
+      content: '\2713'; position: absolute; left: 0; color: #0e72ed; font-weight: 700;
+    }
+
+    .download-info {
+      max-width: 1400px; margin: 40px auto 0;
+      background: #f1f4f6; border-radius: 20px 20px 0 0; border: 1px solid #e0e0e6;
+      padding: 40px 28px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .download-info h2 { font-size: 24px; font-weight: 700; color: #00031f; }
+    .download-info p { font-size: 15px; color: #666484; max-width: 600px; }
+
+    .download-buttons { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+    .download-buttons .btn { padding: 12px 24px; font-size: 14px; }
+
+    /* Mobile download section */
+    .mobile-download-section { padding: 64px 0; background: #f1f4f6; }
+    .mobile-download-section .container { max-width: 1440px; padding: 0 20px; }
+    .mobile-download-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 800px; margin: 0 auto; }
+    .mobile-download-card {
+      background: #ffffff; border: 1px solid #e0e0e6; border-radius: 16px;
+      padding: 32px; text-align: center; display: flex; flex-direction: column;
+      align-items: center; gap: 16px;
+    }
+    .mobile-download-card h3 { font-size: 20px; font-weight: 700; color: #232333; }
+    .mobile-download-card p { font-size: 14px; color: #666484; }
+    .store-button {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #000000; color: #ffffff; padding: 12px 24px;
+      border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .store-button:hover { background: #232333; }
+    .store-button svg { width: 24px; height: 24px; fill: #ffffff; }
+
+    /* Other downloads section */
+    .other-downloads-section { padding: 64px 0; background: #ffffff; }
+    .other-downloads-section .container { max-width: 1440px; padding: 0 20px; }
+    .other-downloads-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1400px; margin: 0 auto; }
+    .other-download-card {
+      background: #f1f4f6; border: 1px solid #e0e0e6; border-radius: 16px;
+      padding: 28px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .other-download-card h3 { font-size: 18px; font-weight: 700; color: #232333; }
+    .other-download-card p { font-size: 14px; color: #666484; flex: 1; }
+    .other-download-card a {
+      color: #0d6bde; font-size: 14px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .other-download-card a:hover { text-decoration: underline; }
+    .other-download-card a::after { content: '\2192'; }
+
+    /* VDI section */
+    .vdi-section { padding: 64px 0; background: #00031f; color: #ffffff; }
+    .vdi-section .container { max-width: 1440px; padding: 0 20px; text-align: center; }
+    .vdi-section h2 { font-family: var(--font-serif); font-size: 32px; font-weight: 500; color: #ffffff; letter-spacing: -1px; margin-bottom: 16px; }
+    .vdi-section p { font-size: 16px; color: #eaeaea; max-width: 600px; margin: 0 auto 30px; }
+    .vdi-section .btn-primary { background: #0e72ed; padding: 14px 32px; font-size: 16px; }
+
+    /* Cookie consent banner */
+    .cookie-consent-banner {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #ffffff; border-top: 1px solid #e0e0e6;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+      padding: 24px; z-index: 900;
+      display: none;
+    }
+    .cookie-consent-banner.active { display: block; }
+    .cookie-consent-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; align-items: flex-start; gap: 24px; flex-wrap: wrap;
+    }
+    .cookie-consent-text { flex: 1; min-width: 300px; }
+    .cookie-consent-text h3 { font-size: 18px; font-weight: 700; color: #232333; margin-bottom: 8px; }
+    .cookie-consent-text p { font-size: 14px; color: #666484; line-height: 1.5; }
+    .cookie-consent-text a { color: #0d6bde; text-decoration: none; }
+    .cookie-consent-text a:hover { text-decoration: underline; }
+    .cookie-consent-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cookie-consent-actions .btn { padding: 10px 20px; font-size: 14px; }
+
+    /* Cookie preference center modal */
+    .cookie-modal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.55); z-index: 1000;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .cookie-modal.active { display: flex; }
+    .cookie-modal-content {
+      background: #ffffff; border-radius: 16px;
+      max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+    .cookie-modal-header {
+      padding: 20px 24px; border-bottom: 1px solid #e0e0e6;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cookie-modal-header h2 { font-size: 22px; font-weight: 700; color: #00031f; }
+    .cookie-modal-close {
+      background: none; border: none; font-size: 30px; color: #666484;
+      cursor: pointer; line-height: 1; width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center; border-radius: 8px;
+    }
+    .cookie-modal-close:hover { color: #232333; background: #f1f4f6; }
+    .cookie-modal-body { padding: 24px; }
+    .cookie-modal-body h3 { font-size: 18px; font-weight: 700; color: #232333; margin-bottom: 16px; }
+    .cookie-category {
+      border: 1px solid #e0e0e6; border-radius: 12px; margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .cookie-category-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px; background: #f1f4f6; cursor: pointer;
+    }
+    .cookie-category-header h4 { font-size: 15px; font-weight: 600; color: #232333; }
+    .cookie-category-body { padding: 16px; font-size: 14px; color: #666484; line-height: 1.5; }
+    .cookie-toggle {
+      position: relative; width: 44px; height: 24px;
+      background: #e0e0e6; border-radius: 12px; cursor: pointer;
+      border: none; transition: background 0.2s;
+    }
+    .cookie-toggle.active { background: #0e72ed; }
+    .cookie-toggle::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 20px; height: 20px; background: #ffffff; border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    .cookie-toggle.active::after { transform: translateX(20px); }
+    .cookie-modal-footer {
+      padding: 16px 24px; border-top: 1px solid #e0e0e6;
+      display: flex; gap: 10px; justify-content: flex-end;
+    }
+    .cookie-back-btn {
+      background: none; border: 1px solid #e0e0e6; border-radius: 8px;
+      padding: 10px 20px; font-size: 14px; font-weight: 600; color: #232333;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cookie-back-btn::before { content: '\2190'; }
+    .cookie-back-btn:hover { background: #f1f4f6; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .download-grid { grid-template-columns: repeat(2, 1fr); }
+      .other-downloads-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .main-nav { display: none; }
+      .mobile-menu-toggle { display: flex; }
+      .mobile-download-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .download-title { font-size: 48px; }
+      .download-card h2 { font-size: 32px; }
+      .download-grid { grid-template-columns: 1fr; }
+      .other-downloads-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .download-title { font-size: 32px; }
+      .download-card h2 { font-size: 20px; }
+      .download-section h2.section-heading { font-size: 24px; }
+    }
+    @media (max-width: 390px) {
+      .download-title { font-size: 32px !important; }
+      .download-card h2 { font-size: 20px !important; }
+      .download-section h2.section-heading { font-size: 20px !important; }
+    }
+  </style>
+</head>
+<body class="download-page">
+  <header class="header">
+    <div class="header-container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"></div>
+          <span class="logo-text">Rduo</span>
+        </a>
+        <nav class="main-nav">
+          <div class="nav-item">
+            <button class="nav-button">Products</button>
+            <div class="mega-menu">
+              <div class="mega-menu-inner">
+                <div class="mega-col">
+                  <h4>Communication</h4>
+                  <ul>
+                    <li><a href="#">Rduo Workplace</a></li>
+                    <li><a href="#">Rduo Meetings</a></li>
+                    <li><a href="#">Rduo Phone</a></li>
+                    <li><a href="#">Rduo Webinars</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>Collaboration</h4>
+                  <ul>
+                    <li><a href="#">Rduo Chat</a></li>
+                    <li><a href="#">Rduo Whiteboard</a></li>
+                    <li><a href="#">Rduo Docs</a></li>
+                    <li><a href="#">Rduo Mail</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>Hardware</h4>
+                  <ul>
+                    <li><a href="#">Rduo Rooms</a></li>
+                    <li><a href="#">Devices</a></li>
+                    <li><a href="#">Room Controller</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-item">
+            <button class="nav-button">Solutions</button>
+          </div>
+          <div class="nav-item">
+            <button class="nav-button">Resources</button>
+          </div>
+          <a href="download.html" class="nav-link">Download</a>
+        </nav>
+        <div class="header-actions">
+          <button class="search-button" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+          <a href="signin.html" class="btn btn-text">Sign In</a>
+          <a href="signup.html" class="btn btn-primary">Sign Up Free</a>
+          <button class="mobile-menu-toggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="search-panel">
+      <div class="search-inner">
+        <input type="text" class="search-input" placeholder="Search Rduo...">
+        <button class="search-close">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Download Hero -->
+    <section class="download-hero">
+      <div class="container">
+        <h1 class="download-title">Download Center</h1>
+        <p class="download-subtitle">
+          Download Rduo Workplace to start or join meetings, manage your account, and access our full suite of communication and collaboration tools on any device. Contact sales at 799-888-9666 for enterprise solutions. Visit our blog for developer resources and demo videos. HCL and accessibility information available. 32-bit versions also available for older systems.
+        </p>
+        <div class="download-subnav">
+          <a href="#windows" class="subnav-link active">Windows</a>
+          <a href="#mac" class="subnav-link">Mac</a>
+          <a href="#linux" class="subnav-link">Linux</a>
+          <a href="#mobile" class="subnav-link">Mobile</a>
+          <a href="#extensions" class="subnav-link">Browser Extension</a>
+          <a href="#other" class="subnav-link">Other</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rduo Workplace for Windows -->
+    <section class="download-section" id="windows">
+      <div class="container">
+        <h2 class="section-heading">Rduo Workplace for Windows</h2>
+        <div class="download-grid">
+          <div class="download-card">
+            <div class="download-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 5.5L10.5 4v7H3V5.5zM3 11.5h7.5V19L3 17.5V11.5zM11.5 4L21 2.5v9h-9.5V4zM11.5 12.5H21V21l-9.5-1.5V12.5z"/>
+              </svg>
+            </div>
+            <h2>Rduo Workplace</h2>
+            <p>The complete Rduo experience for your Windows device. Join or host meetings, chat, share files, and access all Rduo features from one app.</p>
+            <span class="download-version">Version 6.1.2 (Build 4589) | 64-bit | Windows 10/11</span>
+            <a href="#" class="btn btn-primary btn-large">Download for Windows</a>
+            <ul class="download-highlights">
+              <li>HD video and audio for meetings and webinars</li>
+              <li>Screen sharing and virtual backgrounds</li>
+              <li>Integrated chat, mail, calendar and docs</li>
+              <li>AI Companion for meeting summaries and smart replies</li>
+              <li>Rduo Rooms controller support for device management</li>
+              <li>Outlook plugin for one-click meeting scheduling</li>
+            </ul>
+          </div>
+          <div class="download-card">
+            <div class="download-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+            </div>
+            <h2>Rduo Rooms Controller</h2>
+            <p>Turn a Windows tablet or touch device into a room controller for your Rduo Rooms setup. Manage your conference room device with ease.</p>
+            <span class="download-version">Version 6.1.2 | Requires Rduo Rooms</span>
+            <a href="#" class="btn btn-outline btn-large">Download Controller</a>
+            <ul class="download-highlights">
+              <li>Touch-optimized room control interface</li>
+              <li>One-tap join for scheduled room meetings</li>
+              <li>Camera and audio device management</li>
+              <li>Content sharing from any connected device</li>
+            </ul>
+          </div>
+          <div class="download-card">
+            <div class="download-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/>
+              </svg>
+            </div>
+            <h2>Outlook Plugin</h2>
+            <p>Schedule Rduo meetings directly from Microsoft Outlook. Our plugin integrates seamlessly with your calendar for easy meeting management.</p>
+            <span class="download-version">Version 6.1.2 | Outlook 2016+</span>
+            <a href="#" class="btn btn-outline btn-large">Download Plugin</a>
+            <ul class="download-highlights">
+              <li>Schedule meetings from Outlook calendar</li>
+              <li>One-click join from meeting invitations</li>
+              <li>Manage recurring meetings</li>
+              <li>Automatic meeting link generation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rduo Workplace for Mac -->
+    <section class="download-section" id="mac" style="background: #f1f4f6;">
+      <div class="container">
+        <h2 class="section-heading">Rduo Workplace for Mac</h2>
+        <div class="download-grid">
+          <div class="download-card">
+            <div class="download-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.49-2.31 1.05-3.11z"/>
+              </svg>
+            </div>
+            <h2>Rduo Workplace for Mac</h2>
+            <p>Full-featured Rduo app for macOS. Optimized for Apple Silicon and Intel Macs with support for Continuity Camera and Stage Manager.</p>
+            <span class="download-version">Version 6.1.2 | macOS 12+ | Universal Binary</span>
+            <a href="#" class="btn btn-primary btn-large">Download for Mac</a>
+            <ul class="download-highlights">
+              <li>Native Apple Silicon support for best performance</li>
+              <li>Continuity Camera and Handoff support</li>
+              <li>Integration with macOS Calendar and Contacts</li>
+              <li>AI Companion with smart meeting notes</li>
+            </ul>
+          </div>
+          <div class="download-card">
+            <div class="download-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+              </svg>
+            </div>
+            <h2>Rduo Rooms for Mac</h2>
+            <p>Transform your Mac into a Rduo Rooms device. Ideal for small conference rooms and huddle spaces with external camera and audio support.</p>
+            <span class="download-version">Version 6.1.2 | macOS 13+</span>
+            <a href="#" class="btn btn-outline btn-large">Download Rooms</a>
+            <ul class="download-highlights">
+              <li>Dedicated room device mode</li>
+              <li>Support for external cameras and microphones</li>
+              <li>Room scheduling display integration</li>
+              <li>Remote device management via admin portal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Linux & Other Desktop -->
+    <section class="download-section" id="linux">
+      <div class="container">
+        <h2 class="section-heading">Rduo for Linux</h2>
+        <div class="download-grid">
+          <div class="download-card">
+            <div class="download-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.369-4.715 4.741-4.715 7.154 0 3.76 2.213 6.119 4.317 6.873.233.083.434.214.614.382a1.25 1.25 0 00.235.193c.35.26.77.408 1.202.408h.017c.43 0 .85-.148 1.2-.406a1.25 1.25 0 00.235-.193c.18-.168.381-.3.614-.383 2.104-.754 4.317-3.113 4.317-6.873 0-2.413-.489-6.785-4.715-7.154A5.435 5.435 0 0012.504 0z"/>
+              </svg>
+            </div>
+            <h2>Rduo for Linux</h2>
+            <p>Rduo client for Linux distributions. Available as a Debian package for Ubuntu, Debian, and other Debian-based systems, or as an RPM for RHEL-based distros.</p>
+            <span class="download-version">Version 6.1.2 | 64-bit | deb/rpm</span>
+            <a href="#" class="btn btn-primary btn-large">Download for Linux</a>
+            <ul class="download-highlights">
+              <li>Available as .deb and .rpm packages</li>
+              <li>HD video and audio support</li>
+              <li>Screen sharing and annotation</li>
+              <li>Chat and file transfer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Download Section -->
+    <section class="mobile-download-section" id="mobile">
+      <div class="container">
+        <h2 class="section-heading">Rduo Workplace for Mobile</h2>
+        <p style="text-align: center; color: #666484; font-size: 16px; max-width: 600px; margin: 0 auto 30px;">
+          Download our Rduo app on your iOS or Android device to join meetings on the go, chat with your team, and stay connected from anywhere.
+        </p>
+        <div class="mobile-download-grid">
+          <div class="mobile-download-card">
+            <div class="download-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.49-2.31 1.05-3.11z"/>
+              </svg>
+            </div>
+            <h3>Rduo for iOS</h3>
+            <p>Available for iPhone and iPad. Requires iOS 16 or later.</p>
+            <a href="#" class="store-button">
+              <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.49-2.31 1.05-3.11z"/></svg>
+              <span>Download on the App Store</span>
+            </a>
+          </div>
+          <div class="mobile-download-card">
+            <div class="download-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.523 2.237l-2.088 3.616a9.67 9.67 0 00-3.435-.623 9.67 9.67 0 00-3.435.623L6.477 2.237 5.1 3.03l2.03 3.516A9.64 9.64 0 002 14.5h20a9.64 9.64 0 00-5.13-7.954l2.03-3.516-1.377-.793zM8.5 11a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2zM7 17h10v2H7v-2z"/>
+              </svg>
+            </div>
+            <h3>Rduo for Android</h3>
+            <p>Available for phones and tablets. Requires Android 8.0 or later.</p>
+            <a href="#" class="store-button">
+              <svg viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.3 2.3-8.636-8.632z"/></svg>
+              <span>Get it on Google Play</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browser Extensions -->
+    <section class="download-section" id="extensions" style="background: #ffffff;">
+      <div class="container">
+        <h2 class="section-heading">Browser Extensions</h2>
+        <p style="text-align: center; color: #666484; font-size: 16px; max-width: 600px; margin: 0 auto 30px;">
+          Install our browser extensions to quickly start or join Rduo meetings, schedule calls, and manage your cookies preferences directly from your browser.
+        </p>
+        <div class="other-downloads-grid">
+          <div class="other-download-card">
+            <h3>Rduo for Chrome</h3>
+            <p>Start or join a Rduo meeting from your Chrome browser. Schedule meetings and manage your Rduo workspace with one click.</p>
+            <a href="#">Add to Chrome</a>
+          </div>
+          <div class="other-download-card">
+            <h3>Rduo for Edge</h3>
+            <p>Access Rduo features directly in Microsoft Edge. Join meetings, schedule calls, and manage cookies settings with our browser extension.</p>
+            <a href="#">Add to Edge</a>
+          </div>
+          <div class="other-download-card">
+            <h3>Rduo for Firefox</h3>
+            <p>Get Rduo integration in Firefox. One-click meeting joins, scheduling, and cookie consent management from your browser toolbar.</p>
+            <a href="#">Add to Firefox</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other download options -->
+    <section class="other-downloads-section" id="other">
+      <div class="container">
+        <h2 class="section-heading">Other Download Options</h2>
+        <div class="other-downloads-grid">
+          <div class="other-download-card">
+            <h3>Rduo VDI Client</h3>
+            <p>Optimized Rduo client for virtual desktop infrastructure environments including VMware Horizon, Citrix, and Microsoft AVD.</p>
+            <a href="#">Download VDI Client</a>
+          </div>
+          <div class="other-download-card">
+            <h3>Rduo SDK</h3>
+            <p>Build custom Rduo experiences into your own applications with our Software Development Kit for Windows, Mac, iOS, and Android.</p>
+            <a href="#">Get the SDK</a>
+          </div>
+          <div class="other-download-card">
+            <h3>Rduo CLI Tool</h3>
+            <p>Command-line interface for IT administrators to deploy, configure, and manage Rduo Workplace across your organization's devices.</p>
+            <a href="#">Download CLI</a>
+          </div>
+          <div class="other-download-card">
+            <h3>Previous Versions</h3>
+            <p>Need an older version of Rduo? Download previous releases for Windows, Mac, or Linux for compatibility with legacy systems.</p>
+            <a href="#">View Archive</a>
+          </div>
+          <div class="other-download-card">
+            <h3>Rduo PWA</h3>
+            <p>Install Rduo as a Progressive Web App for a lightweight meeting experience without a full download. Works in any modern browser.</p>
+            <a href="#">Install PWA</a>
+          </div>
+          <div class="other-download-card">
+            <h3>Rduo for VDI Admin</h3>
+            <p>Administrative tools for managing Rduo in VDI environments. Includes group policy templates and deployment scripts for Windows.</p>
+            <a href="#">Admin Downloads</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VDI and Admin section -->
+    <section class="vdi-section">
+      <div class="container">
+        <h2>Looking for VDI and Admin Downloads?</h2>
+        <p>Access specialized downloads for virtual desktop environments, group policy management, MSI installers, and IT administrative tools for your organization.</p>
+        <a href="#" class="btn btn-primary">View Admin & VDI Downloads</a>
+      </div>
+    </section>
+
+    <!-- Download Info -->
+    <section class="download-section" style="padding: 48px 0;">
+      <div class="container">
+        <div class="download-info">
+          <h2>System Requirements & Version Information</h2>
+          <p>
+            Rduo Workplace requires Windows 10 or later (64-bit), macOS 12 or later, or a supported Linux distribution. Our latest version 6.1.2 includes performance improvements, security updates, and new AI Companion features. For room devices, controllers, and VDI environments, please check the specific version requirements for your device type. By downloading, you agree to our cookies policy and terms of service. You can manage your cookies preferences at any time.
+          </p>
+          <a href="#" class="btn btn-outline" onclick="openCookieModal(); return false;">Manage Cookie Preferences</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <p>&copy; 2024 Rduo Communications, Inc. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy &amp; Legal</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#" onclick="openCookieModal(); return false;">Cookie Preferences</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-consent-banner active" id="cookieBanner">
+    <div class="cookie-consent-inner">
+      <div class="cookie-consent-text">
+        <h3>We Value Your Privacy</h3>
+        <p>
+          We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies. You can manage your preferences or withdraw your consent at any time via the <a href="#" onclick="openCookieModal(); return false;">Cookie Preference Center</a>. Please read our <a href="#">Cookie Policy</a> for more information.
+        </p>
+      </div>
+      <div class="cookie-consent-actions">
+        <button class="btn btn-outline" onclick="openCookieModal()">Manage Preferences</button>
+        <button class="btn btn-primary" onclick="acceptAllCookies()">Accept All</button>
+        <button class="btn btn-text" onclick="rejectNonEssential()">Reject Non-Essential</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie Preference Center Modal -->
+  <div class="cookie-modal" id="cookieModal">
+    <div class="cookie-modal-content">
+      <div class="cookie-modal-header">
+        <h2>Cookie Preference Center</h2>
+        <button class="cookie-modal-close" onclick="closeCookieModal()">&times;</button>
+      </div>
+      <div class="cookie-modal-body">
+        <h3>Manage Consent Preferences</h3>
+
+        <div class="cookie-category">
+          <div class="cookie-category-header">
+            <h4>Strictly Necessary Cookies</h4>
+            <span style="font-size: 12px; color: #0e72ed; font-weight: 600;">Always Active</span>
+          </div>
+          <div class="cookie-category-body">
+            These cookies are essential for the website to function and cannot be switched off. They are usually only set in response to actions made by you such as setting your privacy preferences, logging in, or filling in forms. You can set your browser to block or alert you about these cookies, but some parts of the site will not then work.
+          </div>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category-header" onclick="this.parentElement.classList.toggle('open')">
+            <h4>Performance Cookies</h4>
+            <button class="cookie-toggle active" onclick="event.stopPropagation(); this.classList.toggle('active')"></button>
+          </div>
+          <div class="cookie-category-body">
+            These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site. They help us to know which pages are the most and least popular and see how visitors move around the site. All information these cookies collect is aggregated and therefore anonymous.
+          </div>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category-header" onclick="this.parentElement.classList.toggle('open')">
+            <h4>Functional Cookies</h4>
+            <button class="cookie-toggle active" onclick="event.stopPropagation(); this.classList.toggle('active')"></button>
+          </div>
+          <div class="cookie-category-body">
+            These cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third party providers whose services we have added to our pages. If you do not allow these cookies then some or all of these services may not function properly.
+          </div>
+        </div>
+
+        <div class="cookie-category">
+          <div class="cookie-category-header" onclick="this.parentElement.classList.toggle('open')">
+            <h4>Targeting Cookies</h4>
+            <button class="cookie-toggle" onclick="event.stopPropagation(); this.classList.toggle('active')"></button>
+          </div>
+          <div class="cookie-category-body">
+            These cookies may be set through our site by our advertising partners. They may be used by those companies to build a profile of your interests and show you relevant adverts on other sites. They do not store directly personal information but are based on uniquely identifying your browser and internet device.
+          </div>
+        </div>
+      </div>
+      <div class="cookie-modal-footer">
+        <button class="cookie-back-btn" onclick="closeCookieModal()">Back Button</button>
+        <button class="btn btn-outline" onclick="saveCookiePreferences()">Save Preferences</button>
+        <button class="btn btn-primary" onclick="acceptAllCookies(); closeCookieModal()">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Cookie consent functions
+    function openCookieModal() {
+      document.getElementById('cookieModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCookieModal() {
+      document.getElementById('cookieModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function acceptAllCookies() {
+      document.getElementById('cookieBanner').classList.remove('active');
+      localStorage.setItem('rduo_cookie_consent', 'all');
+    }
+
+    function rejectNonEssential() {
+      document.getElementById('cookieBanner').classList.remove('active');
+      localStorage.setItem('rduo_cookie_consent', 'essential');
+    }
+
+    function saveCookiePreferences() {
+      document.getElementById('cookieBanner').classList.remove('active');
+      closeCookieModal();
+      localStorage.setItem('rduo_cookie_consent', 'custom');
+    }
+
+    // Check if user already consented
+    if (localStorage.getItem('rduo_cookie_consent')) {
+      document.getElementById('cookieBanner').classList.remove('active');
+    }
+
+    // Subnav active state
+    document.querySelectorAll('.subnav-link').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        document.querySelectorAll('.subnav-link').forEach(function(l) { l.classList.remove('active'); });
+        this.classList.add('active');
+      });
+    });
+
+    // Search panel toggle
+    document.querySelector('.search-button').addEventListener('click', function() {
+      document.querySelector('.search-panel').classList.toggle('active');
+    });
+    document.querySelector('.search-close').addEventListener('click', function() {
+      document.querySelector('.search-panel').classList.remove('active');
+    });
+
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+      document.querySelector('.mobile-nav')?.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

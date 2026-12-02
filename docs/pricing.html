@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing | Rduo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .pricing-page .pricing-title { font-size: 32px; }
+    .pricing-page .pricing-subtitle { font-size: 14px; }
+    .pricing-page .section-heading { font-size: 32px; font-weight: 500; color: #2a2b2d; font-family: var(--font-serif); letter-spacing: -1px; margin-bottom: 9px; }
+    .pricing-page .section-subtext { font-size: 14px; color: #686f79; margin-bottom: 24px; }
+    .pricing-page .by-audience-section { background: #f7f9fa; padding: 64px 0; }
+    .pricing-page .enterprise-section { background: #f1f4f6; padding: 64px 0; }
+    .pricing-page .ai-section { background: #4488ff; padding: 64px 0; color: #fff; }
+    .pricing-page .ai-section .section-heading { color: #fff; }
+    .pricing-page .ai-section .section-subtext { color: rgba(255,255,255,0.85); }
+    .pricing-page .ai-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1400px; margin: 0 auto; }
+    @media (max-width: 900px) {
+      .pricing-page .ai-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .pricing-page .ai-grid { grid-template-columns: 1fr; }
+    }
+    .pricing-page .ai-card { background: rgba(255,255,255,0.12); border-radius: 12px; padding: 24px; }
+    .pricing-page .ai-card h4 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .pricing-page .ai-card p { font-size: 14px; color: rgba(255,255,255,0.85); }
+    .pricing-page .audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1400px; margin: 0 auto; }
+    .pricing-page .audience-card { background: #fff; border: 1px solid #e0e0e6; border-radius: 12px; padding: 24px; text-align: center; transition: box-shadow 0.2s; }
+    .pricing-page .audience-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .pricing-page .audience-card h4 { font-size: 18px; font-weight: 600; color: #222325; margin-bottom: 8px; }
+    .pricing-page .audience-card p { font-size: 14px; color: #686f79; }
+    .pricing-page .enterprise-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 48px; }
+    .pricing-page .enterprise-text { flex: 1; }
+    .pricing-page .enterprise-text h3 { font-size: 32px; font-weight: 500; color: #2a2b2d; font-family: var(--font-serif); letter-spacing: -1px; margin-bottom: 12px; }
+    .pricing-page .enterprise-text p { font-size: 14px; color: #686f79; margin-bottom: 20px; line-height: 1.6; }
+    .pricing-page .enterprise-features { list-style: none; margin-bottom: 24px; }
+    .pricing-page .enterprise-features li { font-size: 14px; color: #333333; padding: 5px 0 5px 22px; position: relative; }
+    .pricing-page .enterprise-features li::before { content: '\2713'; position: absolute; left: 0; color: #0b5cff; font-weight: 700; }
+    .pricing-page .plan-annual-note { font-size: 12px; color: #686f79; margin-top: 4px; }
+    .pricing-page .plan-monthly-note { font-size: 12px; color: #686f79; }
+    .pricing-page .plan-card .btn { margin-top: auto; }
+    .pricing-page .compare-section h2 { font-size: 32px; font-weight: 500; color: #2a2b2d; font-family: var(--font-serif); letter-spacing: -1px; text-align: center; }
+    .pricing-page .addons-section h2 { font-size: 32px; font-weight: 500; color: #2a2b2d; font-family: var(--font-serif); letter-spacing: -1px; text-align: center; margin-bottom: 24px; }
+    .pricing-page .plan-price-free { font-size: 42px; font-weight: 700; color: #00053d; letter-spacing: -0.02em; line-height: 1.1; }
+    .pricing-page .plan-contact { font-size: 20px; font-weight: 600; color: #0b5cff; }
+    .pricing-page .billing-toggle { display: flex; gap: 8px; justify-content: center; margin-bottom: 32px; }
+    .pricing-page .billing-toggle button { padding: 8px 20px; border-radius: 8px; border: 1px solid #e0e0e6; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; color: #333333; font-family: var(--font-primary); }
+    .pricing-page .billing-toggle button.active { background: #0b5cff; color: #fff; border-color: #0b5cff; }
+    .pricing-page .price-sar { font-size: 12px; color: #686f79; }
+    .pricing-page .vat-note { font-size: 12px; color: #686f79; text-align: center; margin-top: 16px; }
+    @media (max-width: 900px) {
+      .pricing-page .audience-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-page .ai-grid { grid-template-columns: 1fr; }
+      .pricing-page .enterprise-inner { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .pricing-page .audience-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="pricing-page">
+  <header class="header">
+    <div class="header-container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"></div>
+          <span class="logo-text">Rduo</span>
+        </a>
+        <nav class="main-nav">
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-button" data-menu="products" aria-expanded="false">Products</button>
+            <div class="mega-menu" id="products-menu">
+              <div class="mega-menu-inner">
+                <div class="mega-col">
+                  <h4>Products</h4>
+                  <ul>
+                    <li><a href="#">Meetings</a></li>
+                    <li><a href="#">Chat</a></li>
+                    <li><a href="#">Phone</a></li>
+                    <li><a href="#">Mail &amp; Calendar</a></li>
+                    <li><a href="#">Scheduler</a></li>
+                    <li><a href="#">Whiteboard</a></li>
+                    <li><a href="#">Clips</a></li>
+                    <li><a href="#">Rooms</a></li>
+                    <li><a href="#">Rduo Marketplace</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>Solutions</h4>
+                  <ul>
+                    <li><a href="#">Revenue Accelerator</a></li>
+                    <li><a href="#">Webinars &amp; Events</a></li>
+                    <li><a href="#">Contact Center</a></li>
+                    <li><a href="#">AI Expert Assist</a></li>
+                    <li><a href="#">Workforce Management</a></li>
+                    <li><a href="#">Quality Management</a></li>
+                    <li><a href="#">CX Insights</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>AI</h4>
+                  <ul>
+                    <li><a href="#">RduoMate</a></li>
+                    <li><a href="#">My Notes</a></li>
+                    <li><a href="#">Virtual Agent</a></li>
+                    <li><a href="#">AI Services</a></li>
+                    <li><a href="#">AI On-Prem</a></li>
+                    <li><a href="#">AI Productivity Suite</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>Collaboration</h4>
+                  <ul>
+                    <li><a href="#">Canvas</a></li>
+                    <li><a href="#">Slides</a></li>
+                    <li><a href="#">Sheets</a></li>
+                    <li><a href="#">Paper</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-button" data-menu="ai" aria-expanded="false">AI</button>
+            <div class="mega-menu" id="ai-menu">
+              <div class="mega-menu-inner">
+                <div class="mega-col">
+                  <h4>AI at Rduo</h4>
+                  <ul>
+                    <li><a href="#">RduoMate</a></li>
+                    <li><a href="#">My Notes</a></li>
+                    <li><a href="#">Virtual Agent</a></li>
+                    <li><a href="#">AI Services</a></li>
+                    <li><a href="#">AI On-Prem</a></li>
+                    <li><a href="#">AI Productivity Suite</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-item has-mega">
+            <button type="button" class="nav-button" data-menu="solutions" aria-expanded="false">Solutions</button>
+            <div class="mega-menu" id="solutions-menu">
+              <div class="mega-menu-inner">
+                <div class="mega-col">
+                  <h4>By Industry</h4>
+                  <ul>
+                    <li><a href="#">Education</a></li>
+                    <li><a href="#">Finance</a></li>
+                    <li><a href="#">Government</a></li>
+                    <li><a href="#">Healthcare</a></li>
+                    <li><a href="#">Retail</a></li>
+                  </ul>
+                </div>
+                <div class="mega-col">
+                  <h4>By Department</h4>
+                  <ul>
+                    <li><a href="#">IT</a></li>
+                    <li><a href="#">Marketing</a></li>
+                    <li><a href="#">Sales</a></li>
+                    <li><a href="#">HR</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-button" data-menu="search" aria-label="Search" aria-expanded="false" aria-controls="search-panel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+          </button>
+          <button type="button" class="meet-button" data-menu="meet" aria-label="Meet" aria-expanded="false" aria-controls="meet-panel">Meet</button>
+          <a href="signin.html" class="btn btn-text">Sign In</a>
+          <a href="signup.html" class="btn btn-primary">Sign Up Free</a>
+        </div>
+        <button type="button" class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="search-panel" id="search-panel">
+        <div class="search-inner">
+          <input type="text" placeholder="Enter search here..." class="search-input" aria-label="Search Rduo">
+          <button type="button" class="search-close" data-menu="search" aria-label="Close search">&times;</button>
+        </div>
+      </div>
+      <div class="meet-panel" id="meet-panel">
+        <ul class="meet-panel-list">
+          <li><button type="button" class="meet-panel-link">Join a meeting</button></li>
+          <li><button type="button" class="meet-panel-link">Host a meeting</button></li>
+          <li><button type="button" class="meet-panel-link">Schedule a meeting</button></li>
+        </ul>
+      </div>
+      <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav-item">
+          <button type="button" class="mobile-nav-toggle" data-mobile="meet" aria-expanded="false">Meet</button>
+          <div class="mobile-submenu" id="mobile-meet">
+            <ul>
+              <li><a href="#">Meetings</a></li>
+              <li><a href="#">Chat</a></li>
+              <li><a href="#">Whiteboard</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mobile-nav-item">
+          <button type="button" class="mobile-nav-toggle" data-mobile="explore" aria-expanded="false">Explore</button>
+          <div class="mobile-submenu" id="mobile-explore">
+            <ul>
+              <li><a href="#">Products</a></li>
+              <li><a href="#">Solutions</a></li>
+              <li><a href="#">Pricing</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mobile-nav-item">
+          <button type="button" class="mobile-nav-toggle" data-mobile="search" aria-expanded="false">Search</button>
+          <div class="mobile-submenu" id="mobile-search">
+            <form style="padding: 8px 0;">
+              <input type="text" placeholder="Search..." style="width: 100%; padding: 10px; border: 1px solid #e0e0e6; border-radius: 8px; font-size: 14px;">
+            </form>
+          </div>
+        </div>
+        <a href="signin.html" class="mobile-link">Sign In</a>
+        <a href="signup.html" class="btn btn-primary">Sign Up Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Pricing Hero -->
+    <section class="pricing-hero">
+      <div class="container">
+        <h1 class="pricing-title">Rduo Workplace Pricing</h1>
+        <p class="pricing-subtitle">Find the right plan for your team. From free basics to enterprise-grade features, Rduo has a plan that fits your needs.</p>
+        <div class="pricing-controls">
+          <button class="btn btn-primary" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">View Plans</button>
+          <button class="btn btn-outline" onclick="document.getElementById('compare').scrollIntoView({behavior:'smooth'})">Compare Features</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section class="pricing-plans" id="plans">
+      <div class="container">
+        <div class="billing-toggle">
+          <button class="active" id="btnAnnual" onclick="switchBilling('annual')">Annually</button>
+          <button id="btnMonthly" onclick="switchBilling('monthly')">Monthly</button>
+        </div>
+
+        <div class="plan-grid">
+          <!-- Basic -->
+          <div class="plan-card">
+            <div class="plan-header">
+              <h3>Basic</h3>
+              <div class="plan-price">
+                <span class="plan-price-free">Free</span>
+              </div>
+              <p class="plan-desc">For individuals and small teams getting started with video meetings and chat.</p>
+            </div>
+            <ul class="plan-features">
+              <li>Unlimited meetings</li>
+              <li>Up to 100 participants per meeting</li>
+              <li>40-minute group meeting limit</li>
+              <li>Team Chat with unlimited 1:1 messages</li>
+              <li>Whiteboard &amp; Clips</li>
+              <li>5 MB file sharing</li>
+              <li>Local recording</li>
+              <li>No credit card required</li>
+            </ul>
+            <a href="signup.html" class="btn btn-outline btn-full">Sign Up Free</a>
+          </div>
+
+          <!-- Pro -->
+          <div class="plan-card featured">
+            <div class="plan-header">
+              <span class="plan-badge">Popular</span>
+              <h3>Pro</h3>
+              <div class="plan-price">
+                <span class="price-currency">$</span><span class="price-amount" id="proPrice">13.33</span>
+                <span class="price-period">/user/month</span>
+              </div>
+              <p class="plan-annual-note" id="proAnnualNote">billed annually at $159.90 per year</p>
+              <p class="plan-monthly-note" id="proMonthlyNote" style="display:none;">billed monthly at $15.99 per user/month</p>
+              <p class="price-sar">sar excludes vat</p>
+              <p class="plan-desc">For small businesses and professionals who need unlimited meeting time and reporting.</p>
+            </div>
+            <ul class="plan-features">
+              <li>Everything in Basic, plus:</li>
+              <li>Unlimited meetings (up to 24 hours)</li>
+              <li>Up to 100 participants</li>
+              <li>1 GB cloud storage</li>
+              <li>Company branding</li>
+              <li>User management &amp; admin controls</li>
+              <li>Optional 1-year cloud recording storage</li>
+              <li>Scheduled meetings with up to 30 hosts</li>
+              <li>AI Companion included at no additional cost</li>
+            </ul>
+            <a href="signup.html" class="btn btn-primary btn-full">Buy Now</a>
+          </div>
+
+          <!-- Business -->
+          <div class="plan-card">
+            <div class="plan-header">
+              <h3>Business</h3>
+              <div class="plan-price">
+                <span class="price-currency">$</span><span class="price-amount" id="bizPrice">26.67</span>
+                <span class="price-period">/user/month</span>
+              </div>
+              <p class="plan-annual-note" id="bizAnnualNote">billed annually at $320.04 per year</p>
+              <p class="plan-monthly-note" id="bizMonthlyNote" style="display:none;">billed monthly at $31.99 per user/month</p>
+              <p class="price-sar">sar excludes vat</p>
+              <p class="plan-desc">For small to medium businesses that need advanced admin, management, and security features.</p>
+            </div>
+            <ul class="plan-features">
+              <li>Everything in Pro, plus:</li>
+              <li>Up to 300 participants per meeting</li>
+              <li>Up to 300 host licenses</li>
+              <li>5 GB cloud storage</li>
+              <li>Managed domains</li>
+              <li>Company branding</li>
+              <li>SSO integration</li>
+              <li>Admin dashboard &amp; reporting</li>
+              <li>99.9% uptime SLA</li>
+            </ul>
+            <a href="signup.html" class="btn btn-primary btn-full">Buy Now</a>
+          </div>
+
+          <!-- Enterprise -->
+          <div class="plan-card">
+            <div class="plan-header">
+              <h3>Enterprise</h3>
+              <div class="plan-price">
+                <span class="plan-contact">Contact Sales</span>
+              </div>
+              <p class="plan-desc">For large organizations that need unlimited features, dedicated support, and advanced security.</p>
+            </div>
+            <ul class="plan-features">
+              <li>Everything in Business, plus:</li>
+              <li>Unlimited cloud storage</li>
+              <li>Unlimited participants (up to 10,000 with webinar add-on)</li>
+              <li>Dedicated customer success manager</li>
+              <li>Executive business reviews</li>
+              <li>Advanced security &amp; compliance</li>
+              <li>Custom integrations &amp; API access</li>
+              <li>24/7 phone &amp; chat support</li>
+            </ul>
+            <a href="#" class="btn btn-outline btn-full">Contact Sales</a>
+          </div>
+        </div>
+
+        <p class="vat-note">Prices exclude VAT. All plans billed in USD. Annual pricing now available for all plans.</p>
+      </div>
+    </section>
+
+    <!-- AI at Rduo Section -->
+    <section class="ai-section">
+      <div class="container" style="max-width: 1440px;">
+        <h2 class="section-heading" style="text-align:center;">AI Productivity Suite</h2>
+        <p class="section-subtext" style="text-align:center; max-width: 700px; margin: 0 auto 32px;">See how our AI can supercharge your team. See us, see how it is, see how my subscription can be 12 months. By the way, there are 37 ways to use AI. Talk about webinars in 2026. Does your calendar cancel cookies? What does increase not mail? 48 features included.</p>
+        <div class="ai-grid">
+          <div class="ai-card">
+            <h4>RduoMate</h4>
+            <p>Your AI companion for meeting summaries, smart replies, and task management.</p>
+          </div>
+          <div class="ai-card">
+            <h4>Cloud Storage</h4>
+            <p>AI-powered cloud storage that organizes and transcribes your recordings.</p>
+          </div>
+          <div class="ai-card">
+            <h4>Live Translation</h4>
+            <p>Real-time meeting translation in over 40 languages.</p>
+          </div>
+          <div class="ai-card">
+            <h4>Rduo Enhanced Media</h4>
+            <p>AI-enhanced video and audio quality for crystal-clear meetings.</p>
+          </div>
+          <div class="ai-card">
+            <h4>Conference Room Connector</h4>
+            <p>Smart room scheduling and management powered by AI.</p>
+          </div>
+          <div class="ai-card">
+            <h4>AI Companion</h4>
+            <p>Real-time meeting assistance, automated notes, and intelligent follow-ups.</p>
+          </div>
+          <div class="ai-card">
+            <h4>Custom Avatars</h4>
+            <p>Create personalized AI avatars for your meetings and presentations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- By Audience Section -->
+    <section class="by-audience-section">
+      <div class="container" style="max-width: 1440px;">
+        <h2 class="section-heading" style="text-align:center;">By audience</h2>
+        <p class="section-subtext" style="text-align:center; max-width: 700px; margin: 0 auto 32px;">Whether you're a startup or a global enterprise, Rduo has the right solution for your audience.</p>
+        <div class="audience-grid">
+          <div class="audience-card">
+            <h4>Small Business</h4>
+            <p>Essential tools for teams of 10 or fewer. Start free and upgrade as you grow.</p>
+          </div>
+          <div class="audience-card">
+            <h4>Enterprise</h4>
+            <p>Unlimited features, dedicated support, and advanced security for large organizations.</p>
+          </div>
+          <div class="audience-card">
+            <h4>Education</h4>
+            <p>Virtual classrooms, learning management, and engagement tools for schools and universities.</p>
+          </div>
+          <div class="audience-card">
+            <h4>Healthcare</h4>
+            <p>HIPAA-compliant video visits, secure messaging, and telehealth solutions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise Section -->
+    <section class="enterprise-section">
+      <div class="container" style="max-width: 1440px;">
+        <div class="enterprise-inner">
+          <div class="enterprise-text">
+            <h3>Enterprise-grade security and control</h3>
+            <p>Rduo Enterprise gives your organization the most advanced features, unlimited usage, and dedicated support. Build a future of work that's secure, scalable, and smart.</p>
+            <ul class="enterprise-features">
+              <li>Unlimited cloud recording storage</li>
+              <li>Advanced endpoint management</li>
+              <li>Dedicated customer success manager</li>
+              <li>Custom integrations via API</li>
+              <li>99.99% uptime SLA</li>
+              <li>Executive business reviews</li>
+            </ul>
+            <a href="#" class="btn btn-primary btn-large">Contact Sales</a>
+          </div>
+          <div style="flex: 1; text-align: center;">
+            <div style="background: #fff; border-radius: 16px; padding: 40px; border: 1px solid #e0e0e6;">
+              <p style="font-size: 48px; font-weight: 700; color: #0b5cff; margin-bottom: 8px;">10,000+</p>
+              <p style="font-size: 14px; color: #686f79;">Enterprise customers worldwide trust Rduo for their most critical communications.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare All Features -->
+    <section class="compare-section" id="compare">
+      <div class="container">
+        <h2>Compare All Features</h2>
+        <div class="compare-table">
+          <div class="compare-header">
+            <div class="compare-feature">Features</div>
+            <div>Basic</div>
+            <div>Pro</div>
+            <div>Business</div>
+            <div>Enterprise</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">Price <button class="compare-info-btn" title="Pricing per user per month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div>
+            <div class="compare-value">Free</div>
+            <div class="compare-value">$13.33/mo</div>
+            <div class="compare-value">$26.67/mo</div>
+            <div class="compare-value">Contact Sales</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">Meeting Duration</div>
+            <div class="compare-value">40 min limit</div>
+            <div class="compare-value">Unlimited</div>
+            <div class="compare-value">Unlimited</div>
+            <div class="compare-value">Unlimited</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">Max Participants</div>
+            <div class="compare-value">100</div>
+            <div class="compare-value">100</div>
+            <div class="compare-value">300</div>
+            <div class="compare-value">10,000</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">Cloud Storage</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">1 GB</div>
+            <div class="compare-value">5 GB</div>
+            <div class="compare-value">Unlimited</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">AI Companion</div>
+            <div class="compare-value">Limited</div>
+            <div class="compare-value">Included</div>
+            <div class="compare-value">Included</div>
+            <div class="compare-value">Included</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">Team Chat</div>
+            <div class="compare-value">Unlimited 1:1</div>
+            <div class="compare-value">Unlimited</div>
+            <div class="compare-value">Unlimited</div>
+            <div class="compare-value">Unlimited</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">Whiteboard</div>
+            <div class="compare-value">Basic</div>
+            <div class="compare-value">Included</div>
+            <div class="compare-value">Included</div>
+            <div class="compare-value">Included</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">Admin Dashboard</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">Basic</div>
+            <div class="compare-value">Advanced</div>
+            <div class="compare-value">Advanced</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">SSO Integration</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">Included</div>
+            <div class="compare-value">Included</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">Managed Domains</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">Included</div>
+            <div class="compare-value">Included</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">Uptime SLA</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">99.9%</div>
+            <div class="compare-value">99.99%</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-feature">Dedicated Support</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">—</div>
+            <div class="compare-value">Included</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add-ons Section -->
+    <section class="addons-section">
+      <div class="container">
+        <h2>Add-ons to Workplace</h2>
+        <div class="addon-grid">
+          <div class="addon-card">
+            <header>
+              <div style="width:48px;height:48px;background:#e8efff;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b5cff" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div>
+                <h3>Rduo Rooms</h3>
+                <p class="addon-price">$49/month per room</p>
+              </div>
+            </header>
+            <p>Turn any space into a smart meeting room with dedicated hardware, one-touch join, and wireless screen sharing.</p>
+            <footer>
+              <a href="#" class="btn btn-primary">Learn More</a>
+              <a href="#" class="btn btn-outline">Buy</a>
+            </footer>
+          </div>
+          <div class="addon-card">
+            <header>
+              <div style="width:48px;height:48px;background:#e8efff;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b5cff" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <h3>Webinar</h3>
+                <p class="addon-price">$40/month per 100 attendees</p>
+              </div>
+            </header>
+            <p>Host large-scale virtual events with up to 10,000 attendees, Q&amp;A, polling, and practice sessions.</p>
+            <footer>
+              <a href="#" class="btn btn-primary">Learn More</a>
+              <a href="#" class="btn btn-outline">Buy</a>
+            </footer>
+          </div>
+          <div class="addon-card">
+            <header>
+              <div style="width:48px;height:48px;background:#e8efff;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b5cff" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72"/></svg>
+              </div>
+              <div>
+                <h3>Rduo Phone</h3>
+                <p class="addon-price">$10/month per user</p>
+              </div>
+            </header>
+            <p>Cloud-based phone system with calling, voicemail, auto-receptionist, and call routing for your business.</p>
+            <footer>
+              <a href="#" class="btn btn-primary">Learn More</a>
+              <a href="#" class="btn btn-outline">Buy</a>
+            </footer>
+          </div>
+          <div class="addon-card">
+            <header>
+              <div style="width:48px;height:48px;background:#e8efff;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b5cff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h3>Additional Storage</h3>
+                <p class="addon-price">$10/month per 100 GB</p>
+              </div>
+            </header>
+            <p>Expand your cloud recording storage to keep meeting recordings, transcripts, and files longer.</p>
+            <footer>
+              <a href="#" class="btn btn-primary">Learn More</a>
+              <a href="#" class="btn btn-outline">Buy</a>
+            </footer>
+          </div>
+          <div class="addon-card">
+            <header>
+              <div style="width:48px;height:48px;background:#e8efff;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b5cff" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </div>
+              <div>
+                <h3>Large Meeting</h3>
+                <p class="addon-price">$50/month per license</p>
+              </div>
+            </header>
+            <p>Host meetings with up to 500 or 1,000 participants. Ideal for town halls and all-hands meetings.</p>
+            <footer>
+              <a href="#" class="btn btn-primary">Learn More</a>
+              <a href="#" class="btn btn-outline">Buy</a>
+            </footer>
+          </div>
+          <div class="addon-card">
+            <header>
+              <div style="width:48px;height:48px;background:#e8efff;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b5cff" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <h3>Virtual Agent</h3>
+                <p class="addon-price">$15/month per agent</p>
+              </div>
+            </header>
+            <p>AI-powered customer support agents that handle inquiries, route calls, and resolve issues 24/7.</p>
+            <footer>
+              <a href="#" class="btn btn-primary">Learn More</a>
+              <a href="#" class="btn btn-outline">Buy</a>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <nav class="footer-content" aria-label="Footer navigation">
+        <div class="footer-section">
+          <h4>About</h4>
+          <ul>
+            <li><a href="#">Company</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Investors</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Sales</h4>
+          <ul>
+            <li><a href="#">Contact Sales</a></li>
+            <li><a href="#">Request a Demo</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Test Rduo</a></li>
+            <li><a href="signin.html">Account</a></li>
+            <li><a href="#">Support Center</a></li>
+            <li><a href="#">Privacy &amp; Security</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Language</h4>
+          <ul>
+            <li><a href="#">English</a></li>
+            <li><a href="#">Español</a></li>
+            <li><a href="#">Français</a></li>
+            <li><a href="#">Deutsch</a></li>
+            <li><a href="#">日本語</a></li>
+            <li><a href="#">中文（简体）</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Rduo Communications, Inc. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy &amp; Legal</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchBilling(period) {
+      var btnAnnual = document.getElementById('btnAnnual');
+      var btnMonthly = document.getElementById('btnMonthly');
+      var proPrice = document.getElementById('proPrice');
+      var bizPrice = document.getElementById('bizPrice');
+      var proAnnualNote = document.getElementById('proAnnualNote');
+      var proMonthlyNote = document.getElementById('proMonthlyNote');
+      var bizAnnualNote = document.getElementById('bizAnnualNote');
+      var bizMonthlyNote = document.getElementById('bizMonthlyNote');
+
+      if (period === 'annual') {
+        btnAnnual.classList.add('active');
+        btnMonthly.classList.remove('active');
+        proPrice.textContent = '13.33';
+        bizPrice.textContent = '26.67';
+        proAnnualNote.style.display = '';
+        proMonthlyNote.style.display = 'none';
+        bizAnnualNote.style.display = '';
+        bizMonthlyNote.style.display = 'none';
+      } else {
+        btnMonthly.classList.add('active');
+        btnAnnual.classList.remove('active');
+        proPrice.textContent = '15.99';
+        bizPrice.textContent = '31.99';
+        proAnnualNote.style.display = 'none';
+        proMonthlyNote.style.display = '';
+        bizAnnualNote.style.display = 'none';
+        bizMonthlyNote.style.display = '';
+      }
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
